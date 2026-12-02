@@ -299,7 +299,7 @@ def commit(store,d,catalog,mode,event):
 
 def handle_message(tg,store,chat,m,catalog,match,money):
     text=m.get('text','').strip(); d=load(store); doc=m.get('document'); photos=m.get('photo')
-   if photos or doc:
+        if photos or doc:
         if d: tg.send(chat,'A bill is already awaiting review. Save it or use /billcancel first.'); return True
         f=photos[-1] if photos else doc; mime=f.get('mime_type',''); pdf=mime=='application/pdf' or f.get('file_name','').lower().endswith('.pdf')
         if doc and not pdf and mime not in ('image/jpeg','image/png','image/webp'): tg.send(chat,'Send a bill photo, JPG, PNG or PDF.'); return True
